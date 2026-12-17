@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TeXMind — Markdown + LaTeX 一键转原生 XMind 思维导图</title>
+    <meta
+      name="description"
+      content="纯浏览器本地运行：将 ChatGPT / DeepSeek / Obsidian / Typora 含 LaTeX 公式的 Markdown 一键转换为原生可编辑 XMind 思维导图。"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">∑</div>
+        <div class="brand-text">
+          <h1>TeXMind</h1>
+          <span class="brand-sub">Markdown + LaTeX → 原生可编辑 XMind</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <label class="control-group" title="加载内置示例">
+          <span>示例</span>
+          <select id="presetSelect">
+            <option value="complex">复变函数核心公式</option>
+            <option value="transformer">Transformer 论文精读 (AI 格式)</option>
+            <option value="quantum">Quantum Mechanics (EN)</option>
+          </select>
+        </label>
+
+        <label class="control-group" title="XMind 配色主题">
+          <span>主题</span>
+          <select id="themeSelect">
+            <option value="dawn">晨曦多彩 (Dawn)</option>
+            <option value="ocean">深海学术 (Ocean)</option>
+            <option value="minimal">极简论文 (Minimal)</option>
+            <option value="midnight">暗夜极客 (Midnight)</option>
+          </select>
+        </label>
+
+        <label class="control-group" title="思维导图布局">
+          <span>布局</span>
+          <select id="layoutSelect">
+            <option value="clockwise">放射导图</option>
+            <option value="right">向右逻辑图</option>
+            <option value="org">组织结构图</option>
+          </select>
+        </label>
+
+        <label class="control-group" title="方程写入模式">
+          <span>公式</span>
+          <select id="modeSelect">
+            <option value="native">原生可编辑方程</option>
+            <option value="image">纯高清图片</option>
+          </select>
+        </label>
+
+        <label class="toggle-chip" title="将 $m$、$z_0$ 等行内简单符号自动美化为 Unicode，避免标题出现裸 $">
+          <input type="checkbox" id="unicodeToggle" checked />
+          <span>行内公式美化</span>
+        </label>
+
+        <button id="exportBtn" class="btn-primary">
+          <span class="btn-icon">⬇</span>
+          <span id="exportLabel">导出 .xmind</span>
+        </button>
+
+        <a
+          class="btn-ghost"
+          href="https://github.com/hio233/texmind"
+          target="_blank"
+          rel="noopener"
+          title="GitHub Repository"
+        >
+          GitHub
+        </a>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="pane editor-pane" id="editorPane">
+        <div class="pane-header">
+          <div class="pane-title">
+            <span>Markdown 源码</span>
+            <span class="privacy-badge">🔒 100% 本地浏览器处理，不上传数据</span>
+          </div>
+          <div class="pane-actions">
+            <input type="file" id="fileInput" accept=".md,.markdown,.txt" hidden />
+            <button id="importBtn" class="btn-sm">导入 .md</button>
+            <button id="clearBtn" class="btn-sm">清空</button>
+          </div>
+        </div>
+
+        <textarea
+          id="mdInput"
+          spellcheck="false"
+          placeholder="在此粘贴 ChatGPT / DeepSeek / Claude / Obsidian 含 LaTeX 公式的 Markdown，或直接拖入 .md 文件..."
+        ></textarea>
+
+        <div class="drop-overlay" id="dropOverlay">
+          <div class="drop-card">松开鼠标导入 Markdown 文件</div>
+        </div>
+      </section>
+
+      <div class="divider" id="paneDivider" title="拖动调整分栏宽度"></div>
+
+      <section class="pane preview-pane">
+        <div class="pane-header">
+          <div class="pane-title">
+            <span>实时导图预览</span>
+            <span class="stats-pill" id="statsPill">0 节点 · 0 公式</span>
+          </div>
+          <div class="pane-actions">
+            <button id="zoomOutBtn" class="btn-sm" title="缩小">−</button>
+            <span id="zoomLabel" class="zoom-label">100%</span>
+            <button id="zoomInBtn" class="btn-sm" title="放大">+</button>
+            <button id="zoomResetBtn" class="btn-sm" title="重置视图">重置</button>
+          </div>
+        </div>
+
+        <div class="preview-viewport" id="previewViewport">
+          <div class="preview-stage" id="previewStage"></div>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

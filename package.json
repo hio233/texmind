@@ -1,0 +1,48 @@
+{
+  "name": "texmind",
+  "version": "1.0.0",
+  "description": "Convert Markdown with LaTeX formulas (ChatGPT / DeepSeek / Obsidian / Typora) into native editable XMind mind maps — Web App & CLI",
+  "keywords": [
+    "markdown",
+    "latex",
+    "xmind",
+    "mindmap",
+    "mathjax",
+    "chatgpt",
+    "deepseek",
+    "obsidian",
+    "md2xmind"
+  ],
+  "license": "MIT",
+  "author": "hio233",
+  "homepage": "https://hio233.github.io/texmind/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hio233/texmind.git"
+  },
+  "type": "module",
+  "bin": {
+    "texmind": "./src/node/cli.js",
+    "md2xmind": "./src/node/cli.js"
+  },
+  "exports": {
+    ".": "./src/node/index.js",
+    "./core": "./src/core/index.js"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "cli": "node src/node/cli.js",
+    "test": "node --test test/*.test.js",
+    "demo": "node src/node/cli.js examples/complex-analysis.md -o output/复变函数核心公式_自动生成.xmind"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "jszip": "^3.10.1",
+    "mathjax-full": "^3.2.2"
+  },
+  "devDependencies": {
+    "vite": "^6.3.5"
+  }
+}
