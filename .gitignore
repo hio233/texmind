@@ -1,6 +1,9 @@
 node_modules/
 dist/
 output/
+对比图/
+test.md
+复变函数核心公式.md
 *.xmind
 .DS_Store
 Thumbs.db

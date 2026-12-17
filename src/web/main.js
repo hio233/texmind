@@ -1,7 +1,7 @@
 import { parseMarkdownToTree, getTreeStats, buildXmindBytes } from '@core/index.js';
 import { renderLatexToPngBrowser } from './math-renderer.js';
 import { renderMindMapPreview } from './preview.js';
-import { PRESETS } from './presets.js';
+import { PRESETS, AI_PROMPTS } from './presets.js';
 
 const mdInput = document.getElementById('mdInput');
 const presetSelect = document.getElementById('presetSelect');
@@ -25,6 +25,14 @@ const editorPane = document.getElementById('editorPane');
 const dropOverlay = document.getElementById('dropOverlay');
 const paneDivider = document.getElementById('paneDivider');
 const toastEl = document.getElementById('toast');
+const promptBtn = document.getElementById('promptBtn');
+const promptModal = document.getElementById('promptModal');
+const closeModalBtn = document.getElementById('closeModalBtn');
+const cancelPromptBtn = document.getElementById('cancelPromptBtn');
+const copyPromptBtn = document.getElementById('copyPromptBtn');
+const promptTextarea = document.getElementById('promptTextarea');
+const promptDesc = document.getElementById('promptDesc');
+const promptTabs = document.querySelectorAll('.prompt-tab');
 
 let currentTree = null;
 let currentFilename = PRESETS.complex.filename;
@@ -242,6 +250,51 @@ window.addEventListener('mouseup', () => {
   if (!isResizing) return;
   isResizing = false;
   paneDivider.classList.remove('dragging');
+});
+
+// AI Prompt Modal
+function selectPromptTab(key) {
+  const item = AI_PROMPTS[key] || AI_PROMPTS.course;
+  promptTabs.forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.prompt === key);
+  });
+  promptDesc.textContent = item.desc;
+  promptTextarea.value = item.template;
+}
+
+promptBtn.addEventListener('click', () => {
+  selectPromptTab('course');
+  promptModal.hidden = false;
+});
+
+promptTabs.forEach((btn) => {
+  btn.addEventListener('click', () => selectPromptTab(btn.dataset.prompt));
+});
+
+function closePromptModal() {
+  promptModal.hidden = true;
+}
+
+closeModalBtn.addEventListener('click', closePromptModal);
+cancelPromptBtn.addEventListener('click', closePromptModal);
+promptModal.addEventListener('click', (e) => {
+  if (e.target === promptModal) closePromptModal();
+});
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !promptModal.hidden) closePromptModal();
+});
+
+copyPromptBtn.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(promptTextarea.value);
+    showToast('已复制 AI 提示词！发给 DeepSeek / ChatGPT 即可生成标准导图');
+    closePromptModal();
+  } catch {
+    promptTextarea.select();
+    document.execCommand('copy');
+    showToast('已复制 AI 提示词！');
+    closePromptModal();
+  }
 });
 
 // Init default preset

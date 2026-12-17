@@ -23,7 +23,24 @@
 **TeXMind 彻底解决了这个痛点：**
 - 直接生成 **新版 XMind（Zen / 2020–2026）** 原生 `.xmind` 文件。
 - 内置 3x 高清公式渲染 + `org.xmind.ui.mathJax` 原生方程元数据：**打开即高清展示，双击公式可直接呼出 XMind 原生 LaTeX 编辑器二次修改！**
-- 提供 **100% 纯前端 Web 网页版**（无需后端、隐私不上云、支持一键部署 GitHub Pages）和 **Node.js 命令行工具**（支持整个文件夹批量转换）。
+- 网页端内置 **✨ AI 导图提示词一键复制**（针对课程梳理 / 论文精读专门调优），**100% 纯前端本地运行**（无需后端、隐私不上云），同时提供 **Node.js 命令行工具**支持文件夹批量转换。
+
+---
+
+## 实测效果对比（一图看懂）
+
+### ❌ XMind 官方直接导入 Markdown（满屏源码乱码）
+![XMind 官方直接导入效果](./docs/assets/before-native-import.png)
+
+### ✅ TeXMind 一键转换导出效果（高清公式 + 行内 `$m$` 自动美化 + 备注保留）
+![TeXMind 一键导出效果](./docs/assets/after-texmind-export.png)
+
+### ✏️ 在 XMind 中双击任意公式，直接呼出原生「方程」编辑器二次修改！
+> 区别于市面上把公式截成死图片的方案，TeXMind 完整写入了 `org.xmind.ui.mathJax` 原生结构，随时可在 XMind 内双击修改 LaTeX 源码：
+
+![XMind 原生双击编辑公式](./docs/assets/native-equation-edit.png)
+
+---
 
 ## 核心特性
 

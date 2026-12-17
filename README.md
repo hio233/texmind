@@ -23,7 +23,28 @@ Importing that Markdown directly into XMind leaves raw, unreadable LaTeX strings
 **TeXMind solves this cleanly:**
 - Writes **modern XMind (Zen / 2020–2026)** `.xmind` archives directly (`content.json` + `org.xmind.ui.mathJax` extensions + 3x HiDPI transparent PNGs).
 - Every formula renders crisp right out of the box **AND supports double-clicking in XMind to edit the LaTeX source natively**.
-- Runs **100% locally in your browser** (no server, no data upload) or via a fast **Node.js CLI** for batch conversion.
+- Includes built-in **1-click AI Prompt Templates** (for DeepSeek / ChatGPT / Claude) and runs **100% locally in your browser** (no server, no data upload) or via a fast **Node.js CLI**.
+
+---
+
+## Visual Comparison (Before vs. After)
+
+### ❌ Before: XMind Official Markdown Import
+> Raw `$...$` LaTeX code everywhere — completely unreadable:
+
+![Before: XMind Official Markdown Import](./docs/assets/before-native-import.png)
+
+### ✅ After: TeXMind One-Click Export
+> Crisp 3x HiDPI equations, clean inline symbols (`$m$` → `m`), and preserved notes (`≡`):
+
+![After: TeXMind One-Click Export](./docs/assets/after-texmind-export.png)
+
+### ✏️ Double-Click Any Formula in XMind to Edit Natively
+> Unlike tools that paste static screenshots, TeXMind writes XMind's native `org.xmind.ui.mathJax` schema — **double-click any equation in XMind to edit its LaTeX source**:
+
+![Native Double-Click Equation Editing in XMind](./docs/assets/native-equation-edit.png)
+
+---
 
 ## Features
 

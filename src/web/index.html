@@ -87,6 +87,9 @@
             <span class="privacy-badge">🔒 100% 本地浏览器处理，不上传数据</span>
           </div>
           <div class="pane-actions">
+            <button id="promptBtn" class="btn-sm btn-accent" title="复制专为 DeepSeek / ChatGPT 调优的导图生成提示词">
+              ✨ AI 提示词
+            </button>
             <input type="file" id="fileInput" accept=".md,.markdown,.txt" hidden />
             <button id="importBtn" class="btn-sm">导入 .md</button>
             <button id="clearBtn" class="btn-sm">清空</button>
@@ -125,6 +128,28 @@
         </div>
       </section>
     </main>
+
+    <div class="modal-backdrop" id="promptModal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="promptModalTitle">
+        <div class="modal-header">
+          <div>
+            <h2 id="promptModalTitle">✨ AI 导图生成提示词（DeepSeek / ChatGPT / Claude）</h2>
+            <p class="modal-sub">复制下方提示词发给 AI，把生成的 Markdown 粘贴回左侧即可 100% 完美出图</p>
+          </div>
+          <button id="closeModalBtn" class="btn-close" aria-label="关闭">✕</button>
+        </div>
+        <div class="prompt-tabs">
+          <button class="prompt-tab active" data-prompt="course">📚 课程 / 考点公式梳理</button>
+          <button class="prompt-tab" data-prompt="paper">📄 科研论文精读拆解</button>
+        </div>
+        <p class="prompt-desc" id="promptDesc"></p>
+        <textarea id="promptTextarea" class="prompt-textarea" spellcheck="false"></textarea>
+        <div class="modal-footer">
+          <button id="cancelPromptBtn" class="btn-sm">关闭</button>
+          <button id="copyPromptBtn" class="btn-primary">📋 一键复制提示词</button>
+        </div>
+      </div>
+    </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
