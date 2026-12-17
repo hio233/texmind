@@ -1,8 +1,8 @@
 <div align="center">
 
-# TeXMind
+# TeXMind — Markdown + LaTeX 转 XMind
 
-**把含 LaTeX 公式的 Markdown（DeepSeek / ChatGPT / Obsidian / Typora）一键转成原生可编辑 XMind 思维导图**
+**把含 LaTeX 公式的 Markdown（DeepSeek / ChatGPT / Obsidian / Typora）一键转成原生可编辑 XMind 思维导图（`md2xmind` / `latex2xmind`）**
 
 [![在线体验](https://img.shields.io/badge/🚀_在线网页版-点此直接使用_(零安装)-2563eb.svg)](https://hio233.github.io/texmind/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10b981.svg)](./LICENSE)

@@ -1,8 +1,8 @@
 <div align="center">
 
-# TeXMind
+# TeXMind — Markdown + LaTeX to XMind
 
-**Convert Markdown with LaTeX formulas into native, double-click-editable XMind mind maps.**
+**Convert Markdown with LaTeX formulas into native, double-click-editable XMind mind maps (`md2xmind` / `latex2xmind`).**
 
 [![Live Web App](https://img.shields.io/badge/🚀_Live_Web_App-Open_in_Browser-2563eb.svg)](https://hio233.github.io/texmind/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10b981.svg)](./LICENSE)

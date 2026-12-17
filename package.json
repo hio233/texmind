@@ -11,7 +11,9 @@
     "chatgpt",
     "deepseek",
     "obsidian",
-    "md2xmind"
+    "md2xmind",
+    "latex2xmind",
+    "tex2xmind"
   ],
   "license": "MIT",
   "author": "hio233",
